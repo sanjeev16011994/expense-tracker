@@ -4,23 +4,22 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/components/ui/select";
-import { Calendar } from "@/components/ui/calendar";
+} from "../ui/select";
+import { Calendar } from "../ui/calendar";
 import {
   Popover,
   PopoverTrigger,
   PopoverContent,
-} from "@/components/ui/popover";
+} from "../ui/popover";
 import { CalendarDays, Loader2 } from "lucide-react";
 import { format } from "date-fns";
-import { addTransaction } from "@/services/transactionApi";
 import { useDispatch, useSelector } from "react-redux";
-import { createTransaction, editTransaction, fetchTransactions   } from "@/store/transactionSlice";
+import { createTransaction, editTransaction, fetchTransactions   } from "../../store/transactionSlice";
 import { useEffect, useState } from "react";
-import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Button } from "@/components/ui/button";
+import { Card, CardHeader, CardTitle, CardContent } from "../ui/card";
+import { Input } from "../ui/input";
+import { Label } from "../ui/label";
+import { Button } from "../ui/button";
 
 export default function AddTransactionForm({ transaction = null, onSubmit }) {
   const [formData, setFormData] = useState({

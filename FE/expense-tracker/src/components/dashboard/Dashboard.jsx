@@ -13,24 +13,19 @@ import {
 } from "recharts";
 import SummaryCard from "../SummaryCard/SummaryCard";
 
-import { Label } from "@/components/ui/label";
-import { Button } from "@/components/ui/button";
+import { Label } from "../ui/label";
+import { Button } from "../ui/button";
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/components/ui/select";
-import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from "@/components/ui/popover";
-import { Calendar } from "@/components/ui/calendar";
+} from "../ui/select";
+import { Popover, PopoverContent, PopoverTrigger } from "../ui/popover";
+import { Calendar } from "../ui/calendar";
 import { CalendarDays, Loader2 } from "lucide-react";
-import { format, isAfter, isBefore, isSameDay } from "date-fns"; // Import necessary date-fns functions
-import { getTransactions } from "@/services/transactionApi";
+import { format } from "date-fns";
 import { Table } from "./Table";
 import { fetchTransactions } from "@/store/transactionSlice";
 import { useDispatch, useSelector } from "react-redux";
@@ -41,7 +36,7 @@ const Dashboard = () => {
   const [categoryFilter, setCategoryFilter] = useState("all");
   const [startDate, setStartDate] = useState(null);
   const [endDate, setEndDate] = useState(null);
-  const [filters, setFilters] = useState({ page: 1, limit: 10 });
+  const filters = useState({ page: 1, limit: 10 });
   const dispatch = useDispatch();
   const { list, loading } = useSelector((state) => state.transactions);
 
@@ -66,7 +61,7 @@ const Dashboard = () => {
       console.error("Error fetching transactions:", error);
     }
   };
-  console.log(list,'sssssssssssss')
+  console.log(list, "sssssssssssss");
   const incomeTotal = list
     ?.filter((t) => t.type === "income")
     .reduce((sum, t) => sum + t.amount, 0);

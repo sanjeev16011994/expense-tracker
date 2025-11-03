@@ -1,8 +1,7 @@
 import { useState } from "react";
-import { Button } from "@/components/ui/button";
+import { Button } from "../ui/Button";
 import { deleteTransaction } from "../../services/transactionApi";
 import { Loader2 } from "lucide-react"; // shadcn icon
-import { useDispatch } from "react-redux";
 import AddTransactionForm from "../transaction/AddTransaction";
 import {
   Dialog,
@@ -14,7 +13,6 @@ import {
 
 export const Table = ({ filteredData }) => {
   const [loadingId, setLoadingId] = useState(null);
-  const dispatch = useDispatch();
   const [show, setShow] = useState(false);
   const [editTransaction, setEditTransaction] = useState(null);
 

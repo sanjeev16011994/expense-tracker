@@ -1,13 +1,13 @@
 import { useState } from "react";
 import { Wallet } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Button } from "../ui/Button";
 import {
   Dialog,
   DialogContent,
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from "@/components/ui/dialog";
+} from "../ui/dialog";
 import AddTransactionForm from "../transaction/AddTransaction";
 
 const Navbar = () => {
